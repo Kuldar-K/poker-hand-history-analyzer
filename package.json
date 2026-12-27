@@ -1,10 +1,34 @@
 {
-  "name": "poker-hand-history-mvp",
+  "name": "poker-hand-history-analyzer",
   "version": "1.0.0",
   "private": true,
   "description": "Poker LeakLab — 100% client-side, unlimited poker hand history database and post-session leak analyzer (PokerStars, GGPoker, ACR/WPN, CoinPoker, PokerNow). Zero dependencies, zero network.",
+  "license": "MIT",
+  "author": "Kuldar-K",
+  "homepage": "https://cryptogambling.best/tools/poker-hand-history-analyzer/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kuldar-K/poker-hand-history-analyzer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kuldar-K/poker-hand-history-analyzer/issues"
+  },
+  "keywords": [
+    "poker",
+    "poker-tracker",
+    "hand-history",
+    "poker-analytics",
+    "pokerstars",
+    "ggpoker",
+    "coinpoker",
+    "web-worker",
+    "indexeddb",
+    "local-first",
+    "privacy",
+    "zero-dependencies"
+  ],
   "scripts": {
     "test": "node test/run-all.mjs",
-    "serve": "python -m http.server 8765 --bind 127.0.0.1 --directory dist"
+    "serve": "python -m http.server 8791 --bind 127.0.0.1 --directory dist"
   }
 }
