@@ -1,0 +1,24 @@
+entry,at,order
+"-- starting hand #1 (id: hand9001id00)  (No Limit Texas Hold'em) (dealer: ""Alice @ aaa111"") --",2026-11-05T19:00:01.000Z,1
+"Player stacks: #1 ""Alice @ aaa111"" (500) | #2 ""Bob @ bbb222"" (500) | #3 ""Carol @ ccc333"" (500)",2026-11-05T19:00:00.000Z,2
+"Your hand is A♠, K♦",2026-11-05T19:00:02.000Z,3
+"""Bob @ bbb222"" posts a small blind of 5",2026-11-05T19:00:03.000Z,4
+"""Carol @ ccc333"" posts a big blind of 10",2026-11-05T19:00:04.000Z,5
+"""Alice @ aaa111"" raises to 30",2026-11-05T19:00:05.000Z,6
+"""Bob @ bbb222"" folds",2026-11-05T19:00:06.000Z,7
+"""Carol @ ccc333"" calls 30",2026-11-05T19:00:07.000Z,8
+"Flop:  [A♠, 7♦, 2♣]",2026-11-05T19:00:08.000Z,9
+"""Carol @ ccc333"" checks",2026-11-05T19:00:10.000Z,10
+"""Alice @ aaa111"" bets 40",2026-11-05T19:00:11.000Z,11
+"""Carol @ ccc333"" calls 40",2026-11-05T19:00:12.000Z,12
+"Turn: A♠, 7♦, 2♣ [K♥]",2026-11-05T19:00:13.000Z,13
+"""Carol @ ccc333"" checks",2026-11-05T19:00:14.000Z,14
+"""Alice @ aaa111"" bets 60",2026-11-05T19:00:15.000Z,15
+"""Carol @ ccc333"" calls 60",2026-11-05T19:00:16.000Z,16
+"River: A♠, 7♦, 2♣, K♥ [5♠]",2026-11-05T19:00:17.000Z,17
+"""Carol @ ccc333"" checks",2026-11-05T19:00:18.000Z,18
+"""Alice @ aaa111"" checks",2026-11-05T19:00:19.000Z,19
+"""Carol @ ccc333"" shows a K♣, Q♦.",2026-11-05T19:00:20.000Z,20
+"""Alice @ aaa111"" shows a A♠, K♦.",2026-11-05T19:00:21.000Z,21
+"""Alice @ aaa111"" collected 265 from pot with Two Pair, A's and K's (combination: A♠, A♣, K♦, K♥, 7♦)",2026-11-05T19:00:22.000Z,22
+"-- ending hand #1 --",2026-11-05T19:00:23.000Z,23

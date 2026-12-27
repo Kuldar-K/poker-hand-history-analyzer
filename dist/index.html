@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker Hand History Analyzer — 100% Local, Unlimited Leak Finder</title>
+<meta name="description" content="Free client-side poker hand history database & post-session leak analyzer for PokerStars, GGPoker, ACR/WPN, CoinPoker and PokerNow. Exact VPIP, PFR, 3-bet, c-bet, all-in EV graph and hand review. No upload, no account, no hand cap — runs in your browser.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0f14">
+<link rel="canonical" href="https://cryptogambling.best/tools/poker-hand-history-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cryptogambling.best">
+<meta property="og:url" content="https://cryptogambling.best/tools/poker-hand-history-analyzer/">
+<meta property="og:title" content="Poker Hand History Analyzer — 100% Local, Unlimited Leak Finder">
+<meta property="og:description" content="100% client-side, zero-upload poker hand history database and post-session leak analyzer for PokerStars, GGPoker, ACR/WPN, CoinPoker and PokerNow. No account, no hand cap, no analytics.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Poker Hand History Analyzer — 100% Local, Unlimited Leak Finder">
+<meta name="twitter:description" content="100% client-side, zero-upload poker hand history database and post-session leak analyzer. No account, no hand cap, no analytics.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1218'/%3E%3Cpath d='M32 12c8 10 16 17 16 26a11 11 0 0 1-15 10c4 6 6 8 9 10h-20c3-2 5-4 9-10a11 11 0 0 1-15-10c0-9 8-16 16-26z' fill='%2334e39b'/%3E%3C/svg%3E">
+<!--
+  Privacy guard: wraps fetch / XMLHttpRequest / sendBeacon BEFORE any app code
+  runs so the on-page badge can prove this page makes zero outbound requests.
+  The same counter backs the "100% Local — 0 bytes uploaded" badge in the header.
+-->
+<script>
+(function () {
+  // Boot diagnostics: remember any early error so QA and bug reports can see it.
+  window.__phhErrors = [];
+  window.addEventListener('error', function (e) { try { window.__phhErrors.push(String(e.message || e.error) + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno); } catch (x) {} });
+  window.addEventListener('unhandledrejection', function (e) { try { window.__phhErrors.push('rejection: ' + String((e.reason && e.reason.message) || e.reason)); } catch (x) {} });
+  var s = window.__phhNet = { calls: 0, bytes: 0, urls: [] };
+  function note(url, bytes) {
+    s.calls++; s.bytes += (bytes || 0);
+    if (s.urls.length < 20) s.urls.push(String(url || '').slice(0, 200));
+    try { document.dispatchEvent(new CustomEvent('phh-net')); } catch (e) {}
+  }
+  try {
+    if (window.fetch) {
+      var of = window.fetch;
+      window.fetch = function (input, init) {
+        var u = (typeof input === 'string') ? input : ((input && input.url) || '');
+        var b = 0;
+        try { if (init && init.body != null) b = (typeof init.body === 'string') ? init.body.length : (init.body.size || init.body.byteLength || 0); } catch (e) {}
+        note(u, b);
+        return of.apply(this, arguments);
+      };
+    }
+    if (window.XMLHttpRequest) {
+      var XP = XMLHttpRequest.prototype, op = XP.open, se = XP.send;
+      XP.open = function (m, u) { this.__phhUrl = u; return op.apply(this, arguments); };
+      XP.send = function (body) {
+        var b = 0;
+        try { if (body != null) b = (typeof body === 'string') ? body.length : (body.size || body.byteLength || 0); } catch (e) {}
+        note(this.__phhUrl || '', b);
+        return se.apply(this, arguments);
+      };
+    }
+    if (navigator.sendBeacon) {
+      var osb = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function (u, d) { note(u, (d && (d.size || d.byteLength)) || 0); return osb(u, d); };
+    }
+    if (window.WebSocket) {
+      var OW = window.WebSocket;
+      var PW = function (u, p) { note('ws:' + u, 0); return new OW(u, p); };
+      PW.prototype = OW.prototype; PW.CONNECTING = OW.CONNECTING; PW.OPEN = OW.OPEN; PW.CLOSING = OW.CLOSING; PW.CLOSED = OW.CLOSED;
+      window.WebSocket = PW;
+    }
+    if (window.EventSource) {
+      var OE = window.EventSource;
+      var PE = function (u, c) { note('sse:' + u, 0); return new OE(u, c); };
+      PE.prototype = OE.prototype;
+      window.EventSource = PE;
+    }
+  } catch (e) {}
+  window.__phhNetCalls = function () { return s.calls; };
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phh-root" id="phhRoot" data-theme="dark">
+
+<header class="phh-header">
+  <div class="phh-wrap phh-header-in">
+    <a class="phh-logo" href="#top" aria-label="Poker Leak Lab home">
+      <span class="phh-logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="26" height="26" focusable="false" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor" opacity="0.12"/>
+          <path d="M20 6c5 6.5 10.5 10.5 10.5 16.2A7.2 7.2 0 0 1 21 27.5c2.6 3.6 3.9 4.6 5.8 5.8H13.2c1.9-1.2 3.2-2.2 5.8-5.8a7.2 7.2 0 0 1-9.5-5.3C9.5 16.5 15 12.5 20 6z" fill="currentColor"/>
+          <path d="M24.5 21.5l3.2-3.2 2.6 2.6-3.2 3.2z" fill="#0a0f14" opacity="0.55"/>
+        </svg>
+      </span>
+      <span class="phh-logo-text">Poker<span>LeakLab</span></span>
+    </a>
+    <nav class="phh-nav" aria-label="Page sections">
+      <a href="#workspace">Analyzer</a>
+      <a href="#method">How it works</a>
+      <a href="#export-guide">Export guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="phh-header-actions">
+      <a class="phh-source" id="sourceLink" href="https://github.com/Kuldar-K/poker-hand-history-analyzer" target="_blank" rel="noopener noreferrer" title="MIT-licensed source code on GitHub">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.07c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.29-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z" fill="currentColor"/></svg>
+        <span>MIT source <span class="phh-source-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <button type="button" class="phh-privacy" id="privacyBadge" title="Every calculation runs in this tab. fetch / XHR calls are counted live — expected value is 0." aria-live="polite">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="phh-privacy-text">100% Local — <b id="netBytes">0</b> bytes uploaded</span>
+        <span class="phh-net-pill">net calls: <b id="netCalls">0</b></span>
+      </button>
+      <button type="button" class="phh-icon-btn" id="themeBtn" aria-label="Switch to light theme" aria-pressed="false" title="Toggle dark / light theme">
+        <svg class="phh-ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="phh-ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="phh-hero">
+    <div class="phh-wrap phh-hero-grid">
+      <div class="phh-hero-copy">
+        <p class="phh-eyebrow"><span class="phh-dot"></span> 100% client-side · No account · No hand cap · No upload</p>
+        <h1>Poker hand history database &amp; <span class="phh-grad"><span class="phh-nowrap">post-session</span> leak analyzer</span></h1>
+        <p class="phh-sub">Drop your PokerStars, GGPoker, ACR/WPN, CoinPoker or PokerNow exports. Get exact VPIP / PFR / 3-bet / c-bet stats, an all-in EV results graph, positional leaks and street-by-street hand review — computed in your browser with Web Workers + IndexedDB. No cloud, no upload, and it is <strong>not a live-table HUD overlay</strong>.</p>
+        <div class="phh-cta-row">
+          <button type="button" class="phh-btn phh-btn-primary" id="sampleBtn">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Load sample database · 5,000 hands (PokerStars, CoinPoker &amp; GGPoker)
+          </button>
+          <button type="button" class="phh-btn phh-btn-ghost" id="browseBtn">Import hand histories</button>
+        </div>
+        <p class="phh-hint">Sample = 2,000 PokerStars (USD) + 1,700 GGPoker (USD) + 1,300 CoinPoker (USDT). No files needed.</p>
+        <ul class="phh-trust-row" aria-label="Highlights">
+          <li>Works offline after load</li>
+          <li>ZIP · GZ · TXT · CSV</li>
+          <li>Unlimited hands</li>
+          <li>No analytics or cookies</li>
+        </ul>
+      </div>
+      <div class="phh-hero-visual" aria-hidden="true">
+        <div class="phh-report">
+          <div class="phh-report-top">
+            <div>
+              <span class="phh-report-kicker">Post-session report</span>
+              <strong>Cash · USD · 6-max</strong>
+            </div>
+            <span class="phh-report-badge">local</span>
+          </div>
+          <div class="phh-report-stats">
+            <div><span>VPIP</span><b>27.4%</b></div>
+            <div><span>PFR</span><b>15.8%</b></div>
+            <div><span>3-Bet</span><b>7.5%</b></div>
+            <div><span>C-Bet</span><b>43.9%</b></div>
+          </div>
+          <svg class="phh-spark" viewBox="0 0 360 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="phhSparkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#34e39b" stop-opacity="0.28"/>
+                <stop offset="1" stop-color="#34e39b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 44 L40 40 L80 52 L120 48 L160 66 L200 60 L240 78 L280 70 L320 86 L360 82 L360 120 L0 120 Z" fill="url(#phhSparkFill)"/>
+            <path d="M0 44 L40 40 L80 52 L120 48 L160 66 L200 60 L240 78 L280 70 L320 86 L360 82" fill="none" stroke="#34e39b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M0 40 L40 46 L80 42 L120 58 L160 54 L200 70 L240 66 L280 84 L320 78 L360 92" fill="none" stroke="#f5b544" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round"/>
+            <path d="M0 74 L40 66 L80 76 L120 72 L160 82 L200 78 L240 90 L280 86 L320 96 L360 94" fill="none" stroke="#4da3ff" stroke-width="1.6" stroke-linejoin="round" opacity="0.9"/>
+            <path d="M0 70 L40 74 L80 68 L120 76 L160 84 L200 82 L240 88 L280 84 L320 90 L360 88" fill="none" stroke="#ff6b6b" stroke-width="1.6" stroke-linejoin="round" opacity="0.85"/>
+          </svg>
+          <div class="phh-report-foot">
+            <span><i class="phh-legend-dot" style="--c:#34e39b"></i>Net won</span>
+            <span><i class="phh-legend-dot" style="--c:#f5b544"></i>All-in EV</span>
+            <span><i class="phh-legend-dot" style="--c:#4da3ff"></i>Showdown</span>
+            <span><i class="phh-legend-dot" style="--c:#ff6b6b"></i>Non-showdown</span>
+          </div>
+        </div>
+        <div class="phh-float phh-float-a"><span>0</span> bytes uploaded</div>
+        <div class="phh-float phh-float-b"><span>∞</span> hand cap</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORKSPACE ================= -->
+  <section class="phh-wrap phh-workspace" id="workspace" aria-label="Analyzer workspace">
+
+    <div class="phh-drop" id="dropzone" tabindex="0" role="button" aria-label="Drop hand history files here, or press Enter to browse files">
+      <div class="phh-drop-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="phh-drop-text">
+        <strong>Drop hand histories here</strong>
+        <span>or <button type="button" class="phh-linkbtn" id="browseBtn2">browse files</button> — .txt · .log · .csv · .gz · .zip (nested archives welcome)</span>
+      </div>
+      <div class="phh-room-chips" aria-label="Supported rooms">
+        <span>PokerStars</span><span>GGPoker</span><span>ACR / WPN</span><span>CoinPoker</span><span>PokerNow CSV</span>
+      </div>
+      <p class="phh-drop-note">Files are read on this device only. ZIP / GZ archives are unpacked in-memory with the native DecompressionStream (no server, no upload).</p>
+      <input type="file" id="fileInput" multiple hidden accept=".txt,.log,.csv,.gz,.zip,text/plain,text/csv,application/zip,application/gzip">
+    </div>
+
+    <div class="phh-progress" id="progressWrap" hidden aria-live="polite">
+      <div class="phh-progress-bar"><i id="progressBar"></i></div>
+      <span id="progressText">Working in your browser…</span>
+    </div>
+
+    <div class="phh-ingest" id="ingestStats" hidden></div>
+
+    <div class="phh-db" id="dbBar" hidden>
+      <div class="phh-db-row">
+        <label class="phh-field">
+          <span>Hero / perspective</span>
+          <select id="heroSelect" aria-label="Hero or player perspective"></select>
+        </label>
+        <label class="phh-field">
+          <span>Game group <em>currencies &amp; chips never mix</em></span>
+          <select id="groupSelect" aria-label="Game group"></select>
+        </label>
+        <div class="phh-db-status" id="dbMeta" aria-live="polite"></div>
+      </div>
+      <div class="phh-db-actions">
+        <label class="phh-switch" title="Persist the parsed database to IndexedDB on this device">
+          <input type="checkbox" id="idbToggle">
+          <span class="phh-switch-ui" aria-hidden="true"></span>
+          <span class="phh-switch-label">Save database locally in this browser</span>
+        </label>
+        <button type="button" class="phh-btn phh-btn-sm phh-btn-danger-ghost" id="wipeBtn">Wipe local data</button>
+        <span class="phh-db-sep" aria-hidden="true"></span>
+        <button type="button" class="phh-btn phh-btn-sm" id="exportCsvSummary">Summary CSV</button>
+        <button type="button" class="phh-btn phh-btn-sm" id="exportCsvPositional">Positional CSV</button>
+        <button type="button" class="phh-btn phh-btn-sm" id="exportJson">JSON backup</button>
+        <button type="button" class="phh-btn phh-btn-sm phh-btn-accent" id="printBtn">Print report</button>
+      </div>
+    </div>
+
+    <!-- ================= RESULTS ================= -->
+    <section id="results" class="phh-results" hidden aria-label="Analysis results">
+
+      <div class="phh-print-head">
+        <div class="phh-print-brand">Poker LeakLab — post-session report</div>
+        <div id="printMeta" class="phh-print-meta"></div>
+      </div>
+
+      <div class="phh-banner" id="confidenceBanner" hidden></div>
+
+      <div class="phh-section-head">
+        <div>
+          <p class="phh-eyebrow">Session overview</p>
+          <h2 id="groupTitle">Cash · USD</h2>
+        </div>
+        <p class="phh-section-sub" id="groupSub"></p>
+      </div>
+
+      <div class="phh-kpis" id="kpiGrid"></div>
+
+      <div class="phh-grid-2">
+        <article class="phh-card phh-chart-card" aria-labelledby="chartTitle">
+          <header class="phh-card-head">
+            <div>
+              <h3 id="chartTitle">Results curve</h3>
+              <p>Cumulative big blinds by hand — actual, all-in EV adjusted, showdown and non-showdown.</p>
+            </div>
+            <div class="phh-chart-legend" aria-label="Chart legend">
+              <span><i class="phh-legend-dot" style="--c:#34e39b"></i>Net won</span>
+              <span><i class="phh-legend-dot phh-dash" style="--c:#f5b544"></i>All-in EV</span>
+              <span><i class="phh-legend-dot" style="--c:#4da3ff"></i>Showdown (blue line)</span>
+              <span><i class="phh-legend-dot" style="--c:#ff6b6b"></i>Non-showdown (red line)</span>
+            </div>
+          </header>
+          <div class="phh-chart-wrap" id="chartWrap">
+            <svg id="chartSvg" viewBox="0 0 860 320" role="img" aria-label="Cumulative results chart in big blinds"></svg>
+            <div class="phh-chart-tip" id="chartTip" hidden></div>
+          </div>
+          <div class="phh-chart-foot" id="chartFoot"></div>
+        </article>
+
+        <article class="phh-card phh-leaks-card" aria-labelledby="leaksTitle">
+          <header class="phh-card-head">
+            <div>
+              <h3 id="leaksTitle">Automated leak finder</h3>
+              <p>Rules compare your numbers with 6-max / full-ring cash baselines and show the sample behind every flag.</p>
+            </div>
+            <span class="phh-count-badge" id="leakCount">0 flagged</span>
+          </header>
+          <div id="leaksList" class="phh-leaks-list"></div>
+          <div id="strengthsList" class="phh-strengths" hidden></div>
+        </article>
+      </div>
+
+      <article class="phh-card" aria-labelledby="posTitle">
+        <header class="phh-card-head">
+          <div>
+            <h3 id="posTitle">Positional breakdown</h3>
+            <p>Where your hands, winnings and leaks come from. EP/UTG and MP are grouped on full tables; C-Bet is counted as preflop aggressor.</p>
+          </div>
+        </header>
+        <div class="phh-table-wrap">
+          <table class="phh-table" id="posTable">
+            <thead>
+              <tr>
+                <th scope="col">Position</th><th scope="col">Hands</th><th scope="col">Net (BB)</th><th scope="col">BB/100</th>
+                <th scope="col">VPIP</th><th scope="col">PFR</th><th scope="col">3-Bet</th><th scope="col">C-Bet</th><th scope="col">WTSD</th>
+              </tr>
+            </thead>
+            <tbody id="posBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="phh-card" aria-labelledby="bigTitle">
+        <header class="phh-card-head">
+          <div>
+            <h3 id="bigTitle">Biggest pots &amp; hand review</h3>
+            <p id="bigSub">Largest pots, wins and losses in this group. Click any hand for a street-by-street breakdown.</p>
+          </div>
+          <label class="phh-field phh-field-inline">
+            <span>Sort by</span>
+            <select id="biggestSort" aria-label="Sort biggest pots table">
+              <option value="pot">Pot size</option>
+              <option value="net">Net won (BB)</option>
+              <option value="loss">Biggest losses (BB)</option>
+              <option value="date">Most recent</option>
+            </select>
+          </label>
+        </header>
+        <div class="phh-table-wrap phh-table-scroll">
+          <table class="phh-table phh-table-click" id="biggestTable">
+            <thead>
+              <tr>
+                <th scope="col">Date</th><th scope="col">Room</th><th scope="col">Stakes</th><th scope="col">Pos</th>
+                <th scope="col">Hero cards</th><th scope="col" class="phh-num">Pot</th><th scope="col" class="phh-num">Net (BB)</th><th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody id="biggestBody"></tbody>
+          </table>
+        </div>
+        <p class="phh-print-only">Print shows the 12 largest rows of this table — export JSON or CSV for the complete list.</p>
+      </article>
+    </section>
+
+    <!-- ================= SAMPLE / CONFIDENCE NOTE ================= -->
+    <section class="phh-wrap phh-note-strip" id="emptyNote">
+      <div class="phh-note-card">
+        <strong>No files yet?</strong>
+        <p>The one-click sample builds 5,000 genuine hand-history texts (PokerStars, GGPoker, CoinPoker), parses them through the same parsers as your uploads, separates USD from USDT cash, and fills every panel below with a realistic leaky-player profile.</p>
+      </div>
+      <div class="phh-note-card">
+        <strong>Works on exports you already have</strong>
+        <p>PokerStars &amp; ACR/WPN write <code>.txt</code> folders, GGPoker exports a <code>.zip</code> from PokerCraft, CoinPoker sends a <code>.txt</code> in Tether, PokerNow downloads a <code>.csv</code> log. All of them can be dropped together — duplicates are removed by <code>(room, hand id)</code>.</p>
+      </div>
+      <div class="phh-note-card">
+        <strong>What this is not</strong>
+        <p>No live-table HUD overlay, no screen scraping, no hand converter upload, no account. It reads exported history after the session and never touches a poker client.</p>
+      </div>
+    </section>
+
+    <!-- ================= METHOD ================= -->
+    <section class="phh-wrap phh-section" id="method">
+      <div class="phh-section-head">
+        <div>
+          <p class="phh-eyebrow">Transparent math</p>
+          <h2>How every number is calculated</h2>
+        </div>
+        <p class="phh-section-sub">No black-box “score”. Every stat is a counter over your hands, every equity is computed from the actual cards, and every denominator is shown in the leak cards.</p>
+      </div>
+      <div class="phh-method-grid">
+        <div class="phh-method"><h3>VPIP / PFR</h3><p>Share of dealt hands where you voluntarily called, bet or raised preflop / raised preflop. Blinds and antes never count. Auto-blind checks are not VPIP.</p></div>
+        <div class="phh-method"><h3>3-Bet / Fold to 3-Bet</h3><p>3-bet = you re-raise the first time you act against exactly one raise ÷ all such spots (folding counts as a missed spot). Fold to 3-bet = you fold after raising and facing a re-raise ÷ all such spots.</p></div>
+        <div class="phh-method"><h3>Flop C-Bet / Fold to C-Bet</h3><p>C-bet = you bet when checked to as the preflop aggressor ÷ flops where you had that chance. Fold to c-bet = you fold to the preflop aggressor's first flop bet ÷ flops where you faced it.</p></div>
+        <div class="phh-method"><h3>WTSD / W$SD</h3><p>WTSD = showdowns ÷ flops seen. W$SD = showdowns where you collected any pot ÷ showdowns. Both need a real sample: confidence labels use your own counts, not the hand total.</p></div>
+        <div class="phh-method"><h3>Aggression Factor</h3><p>(postflop bets + raises) ÷ postflop calls. Checks and folds are ignored. An all-in call is a call; an all-in bet or raise is aggression.</p></div>
+        <div class="phh-method"><h3>BB/100 &amp; All-in EV</h3><p>Every hand is converted to big blinds using that hand's big blind, so limit changes in tournaments never distort the rate. All-in EV re-prices runouts where you were all-in before the river and every contender's cards are known: exact enumeration up to two cards to come, seeded Monte Carlo (2,500 runouts) preflop. EV net = equity × final pot − invested. Side pots are not split out.</p></div>
+        <div class="phh-method"><h3>Red line / blue line</h3><p>Blue line = cumulative winnings in hands that reached showdown. Red line = everything else (pots won or lost before showdown). Blue + red always equals your actual net line.</p></div>
+        <div class="phh-method"><h3>Currency &amp; chip hygiene</h3><p>Cash games are grouped strictly by currency (USD, EUR, USDT, …). Tournament chips are a separate group and are never added to cash money. Switch groups from the dropdown above the results.</p></div>
+      </div>
+      <p class="phh-caveat"><strong>Format caveats:</strong> Hold'em No Limit only. Omaha/PLO, Stud, mixed games, run-it-twice hands and non-English exports are skipped and counted in the import summary. ACR/WPN legacy files are UTF-16 and are detected automatically. PokerNow CSV is a chip log, not currency. GG/CoinPoker anonymise opponents per hand, so player-perspective stats for them cover only that hand.</p>
+    </section>
+
+    <!-- ================= EXPORT GUIDE ================= -->
+    <section class="phh-wrap phh-section" id="export-guide">
+      <div class="phh-section-head">
+        <div>
+          <p class="phh-eyebrow">Get your hands</p>
+          <h2>How to export hand histories from PokerStars, GGPoker, ACR, CoinPoker &amp; PokerNow</h2>
+        </div>
+        <p class="phh-section-sub">Room menus change between client versions — if a path differs, use the folder or button the client shows you. Export in English; other languages are skipped.</p>
+      </div>
+      <div class="phh-guide-grid">
+        <article class="phh-guide">
+          <header><span class="phh-guide-tag">TXT · ZIP</span><h3>PokerStars</h3></header>
+          <ol>
+            <li>Open <strong>Settings → Playing History → Hand History</strong>.</li>
+            <li>Tick <strong>Save My Hand History</strong> and <strong>Save in English</strong>.</li>
+            <li>Note the folder under <strong>Where To Save</strong>. Windows default: <code>%LOCALAPPDATA%\PokerStars\HandHistory\&lt;screen name&gt;\</code>; macOS: <code>~/Library/Application Support/PokerStars/HandHistory/&lt;screen name&gt;/</code>.</li>
+            <li>Raise the "days to keep" setting — PokerStars prunes old files. For older hands, request them from the client under Playing History.</li>
+            <li>Drop the <code>HH*.txt</code> files (or a zip of the folder) above.</li>
+          </ol>
+        </article>
+        <article class="phh-guide">
+          <header><span class="phh-guide-tag">ZIP of TXT</span><h3>GGPoker</h3></header>
+          <ol>
+            <li>GGPoker does not write hand histories to disk by default — use <strong>PokerCraft</strong> from the client.</li>
+            <li>Pick the game-type tab (Hold'em), choose a date range (roughly the last 90 days), then search.</li>
+            <li>Select the sessions you played and choose <strong>Download</strong>.</li>
+            <li>You get an archive of <code>.txt</code> files. With a wide range it can come back short — export in chunks.</li>
+            <li>Drop the <code>.zip</code> straight in: nested archives are unpacked in your browser.</li>
+          </ol>
+        </article>
+        <article class="phh-guide">
+          <header><span class="phh-guide-tag">TXT · UTF-16</span><h3>ACR / WPN</h3></header>
+          <ol>
+            <li>In the client (Americas Cardroom, Black Chip Poker, True Poker, BetOnline): open <strong>Game Info → View Hand History → Options</strong> (labelled Settings on some builds).</li>
+            <li>Enable <strong>Save Hand History</strong> and note the destination folder. Typical Windows path: <code>C:\AmericasCardroom\handHistory</code> (newer: <code>C:\ACR Poker\HandHistory</code>).</li>
+            <li>It only saves hands played after the box is ticked — switch it on before you play.</li>
+            <li>The client writes UTF-16 text; that is normal and this analyzer detects it. Drop the <code>.txt</code> files or a zip.</li>
+          </ol>
+        </article>
+        <article class="phh-guide">
+          <header><span class="phh-guide-tag">TXT · USDT</span><h3>CoinPoker</h3></header>
+          <ol>
+            <li>CoinPoker keeps no folder on your machine. In the client: <strong>avatar (top right) → Hand History</strong> exports a session.</li>
+            <li>For a date range, open <strong>PokerIntel → EV Chart → Download Hands</strong>. Some versions email you a download link instead.</li>
+            <li>Tables are denominated in Tether (<code>₮</code>, USDT) and the pot includes a small splash fee — kept separate from USD here.</li>
+            <li>Drop the downloaded <code>.txt</code> above.</li>
+          </ol>
+        </article>
+        <article class="phh-guide">
+          <header><span class="phh-guide-tag">CSV LOG</span><h3>PokerNow</h3></header>
+          <ol>
+            <li>In the game window open <strong>LOG / LEDGER</strong> (the hand log for the whole game).</li>
+            <li>Choose <strong>Download</strong> — PokerNow saves a CSV named like <code>poker_now_log_&lt;id&gt;.csv</code>.</li>
+            <li>The rows are newest-first; this analyzer re-sorts them, merges mid-hand player ID changes and skips run-it-twice hands.</li>
+            <li>Drop the <code>.csv</code> above. If the log's owner can't be inferred from showdown cards, pick your name in the <strong>Hero / perspective</strong> dropdown.</li>
+          </ol>
+        </article>
+        <article class="phh-guide phh-guide-tip">
+          <header><span class="phh-guide-tag">TIPS</span><h3>Clean imports every time</h3></header>
+          <ul>
+            <li>Drop files from several rooms together — duplicates are removed by <code>(room, hand id)</code>.</li>
+            <li>Re-uploading an overlapping folder is safe: you'll see "duplicates removed".</li>
+            <li>Tournament chips and cash currencies are always analysed separately; pick the group after import.</li>
+            <li>Keep exports in English: localized hand histories are not parsed.</li>
+            <li>Turn on <strong>Save database locally</strong> to come back after a reload without re-importing.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="phh-wrap phh-section" id="faq">
+      <div class="phh-section-head">
+        <div>
+          <p class="phh-eyebrow">Straight answers</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+      </div>
+      <div class="phh-faq">
+        <details open>
+          <summary>Is my hand history uploaded anywhere?</summary>
+          <p>No. Parsing, deduplication, statistics, equity calculations and the optional saved database all run in this tab (Web Workers + IndexedDB). The header badge counts <code>fetch</code>, XHR and beacon calls live — it reads <strong>0</strong>, and the page's Content-Security-Policy sets <code>connect-src 'none'</code> so the browser blocks outbound connections as well. You can disconnect from the internet after the page loads and everything still works.</p>
+        </details>
+        <details>
+          <summary>Is this a live poker HUD?</summary>
+          <p>No. It is a post-session hand-history database and leak analyzer. It does not read poker client memory, overlay live tables or attach to running software. You import exported files after (or between) sessions.</p>
+        </details>
+        <details>
+          <summary>Which rooms and formats can I import?</summary>
+          <p>PokerStars Hold'em No Limit cash and tournament text files (<code>.txt</code> / <code>.zip</code>), GGPoker PokerCraft exports (<code>.txt</code> / <code>.zip</code>), ACR / WPN text files including UTF-16 legacy files and the BetOnline skin, CoinPoker NLHE text files in USDT, and PokerNow CSV game logs. GZIP single files are supported too.</p>
+        </details>
+        <details>
+          <summary>What gets skipped?</summary>
+          <p>Non-Hold'em variants (PLO/Omaha, Stud, mixed games), fixed-limit or pot-limit Hold'em, run-it-twice hands, non-English exports and truncated hands. Every skipped hand or line is counted and the reason is shown after import — nothing is silently dropped.</p>
+        </details>
+        <details>
+          <summary>Is there a hand cap or a paywall?</summary>
+          <p>No hand cap and no account. The practical limit is your device's memory and browser storage quota (IndexedDB is typically hundreds of MB to several GB).</p>
+        </details>
+        <details>
+          <summary>How is the All-in EV Adjusted line computed?</summary>
+          <p>For hands where you were all-in before the river and every contender's cards are revealed, the engine computes your equity against those exact hands: full enumeration for a turn runout (up to 44 rivers) and a flop runout (up to 990 turn-river pairs), and a deterministic seeded Monte Carlo of 2,500 runouts preflop. Adjusted net = equity × final pot − chips you invested. Side pots and rake on the EV line are simplified; hands without revealed cards are left at actual results, and every repriced hand is counted in the KPI card.</p>
+        </details>
+        <details>
+          <summary>Why do I see separate USD, USDT and Tournament groups?</summary>
+          <p>Because they are different money. Cash games are grouped strictly by currency, and tournament chips are never mixed with cash. Pick a group in the dropdown to see its own KPIs, graph, leaks, positions and hands.</p>
+        </details>
+        <details>
+          <summary>How much data do I need before the leak finder is meaningful?</summary>
+          <p>Each rule requires a minimum sample and is labelled low / medium / high confidence from the actual denominator (not the total hand count). Under about 100 hands, treat everything as noise; 300 flops seen and 100+ three-bet or c-bet spots give a stable read on those stats.</p>
+        </details>
+      </div>
+    </section>
+  </section>
+
+  <footer class="phh-footer">
+    <div class="phh-wrap phh-footer-in">
+      <div>
+        <div class="phh-logo phh-logo-foot" aria-hidden="true"><span class="phh-logo-text">Poker<span>LeakLab</span></span></div>
+        <p>100% client-side poker hand history database &amp; post-session leak analyzer. No account, no upload, no analytics, no cookies, no hand cap.</p>
+      </div>
+      <div class="phh-footer-meta">
+        <span>Engine: hand-computed stats + exact equity (v1)</span>
+        <span>Runs on: Web Workers · IndexedDB · DecompressionStream</span>
+        <span>Outbound network requests: <b id="netCallsFoot">0</b></span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ================= HAND VIEWER MODAL ================= -->
+<div class="phh-modal" id="handModal" hidden>
+  <div class="phh-modal-backdrop" data-close="1"></div>
+  <div class="phh-modal-panel" role="dialog" aria-modal="true" aria-labelledby="handTitle">
+    <header class="phh-modal-head">
+      <div>
+        <h3 id="handTitle">Hand</h3>
+        <p id="handMeta"></p>
+      </div>
+      <button type="button" class="phh-icon-btn" id="handClose" aria-label="Close hand viewer">✕</button>
+    </header>
+    <div class="phh-modal-body" id="handBody"></div>
+  </div>
+</div>
+
+<div class="phh-toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="phh-sr" id="srStatus" role="status" aria-live="polite"></div>
+</div><!-- /.phh-root -->
+
+<!-- ================= JSON-LD ================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Poker LeakLab — Hand History Database & Leak Analyzer",
+  "url": "https://cryptogambling.best/tools/poker-hand-history-analyzer/",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Poker hand history analysis",
+  "operatingSystem": "Any modern web browser (Windows, macOS, Linux, Android, iOS)",
+  "browserRequirements": "Requires JavaScript, Web Workers and IndexedDB; works offline after load",
+  "softwareVersion": "1.0.0",
+  "datePublished": "2026-12-27",
+  "isAccessibleForFree": true,
+  "license": "https://github.com/Kuldar-K/poker-hand-history-analyzer/blob/main/LICENSE",
+  "sameAs": [ "https://github.com/Kuldar-K/poker-hand-history-analyzer" ],
+  "codeRepository": "https://github.com/Kuldar-K/poker-hand-history-analyzer",
+  "isPartOf": { "@type": "WebSite", "name": "cryptogambling.best", "url": "https://cryptogambling.best/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "100% client-side, unlimited poker hand history database and post-session leak analyzer. Imports PokerStars, GGPoker, ACR/WPN, CoinPoker and PokerNow exports locally, computes exact VPIP/PFR/3-bet/c-bet stats, WTSD, W$SD, aggression factor, positional breakdowns, all-in EV adjusted results, SVG results graphs and street-by-street hand review. Not a live-table HUD overlay; zero uploads, zero accounts, zero analytics.",
+  "featureList": [
+    "Unlimited local hand history database with deduplication by room and hand id",
+    "ZIP, GZIP, TXT, LOG and CSV ingestion with nested archives in-browser",
+    "Exact VPIP, PFR, 3-Bet, Fold to 3-Bet, Flop C-Bet, Fold to C-Bet, WTSD, W$SD and Aggression Factor",
+    "All-in EV adjusted BB/100 with exact enumeration and seeded Monte Carlo equity",
+    "Zero-dependency SVG results graph: net, all-in EV, showdown and non-showdown lines",
+    "Positional breakdown (EP/UTG, MP, CO, BTN, SB, BB)",
+    "Rule-based leak finder with sample-size confidence",
+    "Street-by-street hand viewer for the biggest pots",
+    "Strict currency separation and separate tournament chip analysis",
+    "Optional IndexedDB persistence, CSV summaries, positional CSV, JSON backup and print-ready report",
+    "Verifiable zero-network privacy badge with live fetch/XHR counter"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is my poker hand history uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing, deduplication, statistics, equity calculations and the optional saved database all run in your browser using Web Workers and IndexedDB. The page counts fetch, XHR and beacon calls live (it shows 0) and the Content-Security-Policy sets connect-src 'none', so outbound connections are blocked." } },
+    { "@type": "Question", "name": "Is this a live poker HUD?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a post-session hand history database and leak analyzer. It never reads a poker client, overlays live tables or attaches to running software; you import exported hand history files." } },
+    { "@type": "Question", "name": "Which poker rooms can I import?", "acceptedAnswer": { "@type": "Answer", "text": "PokerStars (.txt/.zip), GGPoker PokerCraft exports (.txt/.zip), ACR/WPN text files including legacy UTF-16 files and BetOnline, CoinPoker NLHE text files in USDT, and PokerNow CSV logs. GZIP single files are supported too." } },
+    { "@type": "Question", "name": "Is there a hand cap or account requirement?", "acceptedAnswer": { "@type": "Answer", "text": "No hand cap, no account and no paywall. The only limits are your device's memory and browser storage quota." } },
+    { "@type": "Question", "name": "How is All-in EV Adjusted BB/100 calculated?", "acceptedAnswer": { "@type": "Answer", "text": "For all-in runouts before the river with every contender's cards revealed, equity is computed against the exact hands: full enumeration up to two cards to come and a deterministic seeded Monte Carlo of 2,500 runouts preflop. Adjusted net is equity times the final pot minus invested chips. Hands without revealed cards keep actual results and are counted separately." } },
+    { "@type": "Question", "name": "Why are currencies and tournaments shown in separate groups?", "acceptedAnswer": { "@type": "Answer", "text": "Cash games are grouped strictly by currency (USD, EUR, USDT and others) and tournament chips are kept in their own group so chips are never mixed with cash money." } },
+    { "@type": "Question", "name": "How many hands do I need for the leak finder?", "acceptedAnswer": { "@type": "Answer", "text": "Each leak rule requires a minimum sample and carries a low, medium or high confidence label based on the actual denominator. Treat results under about 100 hands as noise; 300 flops seen and 100+ three-bet or c-bet spots give a stable read." } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to export poker hand histories from PokerStars, GGPoker, ACR, CoinPoker and PokerNow",
+  "description": "Step-by-step export instructions for the five poker rooms supported by the client-side hand history analyzer, then import them locally with no upload.",
+  "totalTime": "PT5M",
+  "tool": [ { "@type": "HowToTool", "name": "Poker client (PokerStars, GGPoker, ACR/WPN, CoinPoker or PokerNow)" }, { "@type": "HowToTool", "name": "Modern web browser" } ],
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "PokerStars", "text": "Open Settings, Playing History, Hand History. Tick Save My Hand History and Save in English, note the Where To Save folder (Windows: %LOCALAPPDATA%\\PokerStars\\HandHistory\\<screen name>\\), raise days-to-keep, then drop the HH*.txt files into the analyzer." },
+    { "@type": "HowToStep", "position": 2, "name": "GGPoker", "text": "Open PokerCraft from the GGPoker client, choose the Hold'em tab and a date range (about 90 days), select your sessions and Download. Drop the resulting .zip archive straight into the analyzer; it is unpacked in the browser." },
+    { "@type": "HowToStep", "position": 3, "name": "ACR / WPN", "text": "In the client open Game Info, View Hand History, Options (or Settings) and enable Save Hand History. Note the destination folder (often C:\\AmericasCardroom\\handHistory or C:\\ACR Poker\\HandHistory). The files are UTF-16 text and are detected automatically; drop them in." },
+    { "@type": "HowToStep", "position": 4, "name": "CoinPoker", "text": "CoinPoker has no local folder. Use avatar, Hand History for a session, or PokerIntel, EV Chart, Download Hands (or the email link) for a date range. Drop the .txt file; USDT results stay in their own currency group." },
+    { "@type": "HowToStep", "position": 5, "name": "PokerNow", "text": "In the PokerNow game open LOG / LEDGER and download the game log CSV (poker_now_log_<id>.csv). Drop the .csv in; rows are re-sorted, player ID changes merged and run-it-twice hands skipped." },
+    { "@type": "HowToStep", "position": 6, "name": "Review locally", "text": "All files are parsed and deduplicated on your device. Switch hero or game group, read the KPI cards, results graph and leak cards, click the biggest pots for street-by-street review, then export CSV, JSON or a print report." }
+  ]
+}
+</script>
+
+<script src="archive.js"></script>
+<script src="parsers.js"></script>
+<script src="engine.js"></script>
+<script src="sample.js"></script>
+<script src="worker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

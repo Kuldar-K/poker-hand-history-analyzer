@@ -1,0 +1,42 @@
+PokerStars Hand #257180854570: Hold'em No Limit ($0.05/$0.10 USD) - 2026/11/02 11:24:53 CET
+Table 'Alphard' 6-max Seat #4 is the button
+Seat 1: RiverRat88 ($10.00 in chips)
+Seat 2: Hero ($12.55 in chips)
+Seat 3: GTO_Gina ($9.40 in chips)
+Seat 4: NitNate ($10.60 in chips)
+Seat 5: Bluffalo ($8.20 in chips)
+Seat 6: CallStation ($11.05 in chips)
+Bluffalo: posts small blind $0.05
+CallStation: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to Hero [Ah Kd]
+RiverRat88: folds
+Hero: raises $0.25 to $0.35
+GTO_Gina: folds
+NitNate: folds
+Bluffalo: folds
+CallStation: calls $0.25
+*** FLOP *** [7c 2d Ks]
+CallStation: checks
+Hero: bets $0.45
+CallStation: calls $0.45
+*** TURN *** [7c 2d Ks] [Qd]
+CallStation: checks
+Hero: bets $1.30
+CallStation: calls $1.30
+*** RIVER *** [7c 2d Ks Qd] [3h]
+CallStation: checks
+Hero: bets $3.10
+CallStation: folds
+Uncalled bet ($3.10) returned to Hero
+Hero collected $3.99 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot $4.20 | Rake $0.21
+Board [7c 2d Ks Qd 3h]
+Seat 1: RiverRat88 folded before Flop (didn't bet)
+Seat 2: Hero collected ($3.99)
+Seat 3: GTO_Gina folded before Flop (didn't bet)
+Seat 4: NitNate (button) folded before Flop (didn't bet)
+Seat 5: Bluffalo (small blind) folded before Flop
+Seat 6: CallStation (big blind) folded on the River

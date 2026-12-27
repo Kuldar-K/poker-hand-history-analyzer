@@ -1,0 +1,70 @@
+Poker Hand #OM190765880: Omaha Pot Limit ($0.5/$1) - 2020/06/13 13:14:21
+Table 'PLOBronze5' 6-max Seat #5 is the button
+Seat 1: Hero ($100 in chips)
+Seat 2: 677d2b55 ($56.87 in chips)
+Seat 3: 2f51798b ($69 in chips)
+Seat 4: 725ec8c4 ($13.58 in chips)
+Seat 5: 33236e1c ($100 in chips)
+Seat 6: 22a29098 ($41.71 in chips)
+22a29098: posts small blind $0.5
+Hero: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [As 7s 7h 7d]
+Dealt to 677d2b55 
+Dealt to 2f51798b 
+Dealt to 725ec8c4 
+Dealt to 33236e1c 
+Dealt to 22a29098 
+677d2b55: raises $2.5 to $3.5
+2f51798b: calls $3.5
+725ec8c4: calls $3.5
+33236e1c: folds
+22a29098: calls $3
+Hero: folds
+*** FLOP *** [Td Tc Ks]
+22a29098: checks
+677d2b55: checks
+2f51798b: checks
+725ec8c4: checks
+*** TURN *** [Td Tc Ks] [Kh]
+22a29098: checks
+677d2b55: checks
+2f51798b: checks
+725ec8c4: checks
+*** RIVER *** [Td Tc Ks Kh] [4h]
+22a29098: checks
+677d2b55: bets $2.95
+2f51798b: folds
+725ec8c4: folds
+22a29098: calls $2.95
+677d2b55: shows [Kc Kd 8c Ts] (Four Kings)
+22a29098: shows [Ad Qd 9c 9h] (Pair of Kings and Pair of Nines)
+*** SHOWDOWN ***
+677d2b55 collected $20.9 from pot
+*** SUMMARY ***
+Total pot $20.9
+Board [Td Tc Ks Kh 4h]
+Seat 1: Hero (big blind) folded before Flop
+Seat 2: 677d2b55 showed [Kd Kc Ts 8c] and won ($20.9) with Four Kings
+Seat 3: 2f51798b folded on the River
+Seat 4: 725ec8c4 folded on the River
+Seat 5: 33236e1c (button) folded before Flop (didn't bet)
+Seat 6: 22a29098 (small blind) showed [Ad Qd 9h 9c] and lost with Pair of Kings and Pair of Nines
+
+
+Poker Hand #OM190765916: Omaha Pot Limit ($0.5/$1) - 2020/06/13 13:15:53
+Table 'PLOBronze5' 6-max Seat #6 is the button
+Seat 1: Hero ($99 in chips)
+Seat 2: 677d2b55 ($70.7 in chips)
+Seat 3: 2f51798b ($65.5 in chips)
+Seat 4: 725ec8c4 ($10.08 in chips)
+Seat 5: 33236e1c ($100 in chips)
+Seat 6: 22a29098 ($35.26 in chips)
+Hero: posts small blind $0.5
+677d2b55: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [Qs 9h 6c 4s]
+Dealt to 677d2b55 
+Dealt to 2f51798b 
+Dealt to 725ec8c4 
+Dealt to

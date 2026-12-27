@@ -1,0 +1,8 @@
+# Local-only artefacts (not part of the published repository)
+node_modules/
+shots/
+test/browser/
+test/tmp-*/
+*.log
+.DS_Store
+Thumbs.db
