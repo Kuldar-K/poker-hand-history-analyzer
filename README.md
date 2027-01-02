@@ -1,6 +1,10 @@
 # Poker Hand History Analyzer
 
-**Live tool (100% client-side, 0 bytes uploaded, no analytics):** https://cryptogambling.best/tools/poker-hand-history-analyzer/
+**100% browser-local · 0 bytes uploaded · MIT** — a free poker hand history analyzer that runs entirely inside your browser tab. No account, no server, no analytics.
+
+**Live tool:** https://cryptogambling.best/tools/poker-hand-history-analyzer/ · **Source (MIT):** https://github.com/Kuldar-K/poker-hand-history-analyzer · **▶ 90-second walkthrough:** https://www.youtube.com/watch?v=nMrmkcVjPIQ
+
+[![Poker Hand History Analyzer — 90-second walkthrough (YouTube)](https://i.ytimg.com/vi/nMrmkcVjPIQ/hqdefault.jpg)](https://www.youtube.com/watch?v=nMrmkcVjPIQ)
 
 ![Poker Hand History Analyzer screenshot](docs/screenshot.png)
 
